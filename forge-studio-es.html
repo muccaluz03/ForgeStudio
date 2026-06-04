@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FORGE — Estudio de Modelos 3D · Prediseñados y a Medida</title>
+<meta name="description" content="Estudio de modelos 3D prediseñados y personalizados. Explora la galería o encarga una impresión a medida o un modelo pintado a mano." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#13110D;          /* espresso near-black */
+    --bg-2:#1A1711;        /* panel */
+    --card:#1E1A13;
+    --card-2:#241F17;
+    --ink:#ECE4D3;         /* warm cream */
+    --ink-soft:#9E927C;    /* muted taupe */
+    --gold:#C9A874;        /* champagne */
+    --gold-lt:#E2CB9F;
+    --gold-dp:#8C6B3C;
+    --line:rgba(201,168,116,.20);
+    --line-soft:rgba(236,228,211,.10);
+    --r:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Jost",sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* atmospheric glows + grain */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(60% 40% at 80% -5%, rgba(201,168,116,.10), transparent 60%),
+      radial-gradient(50% 35% at 0% 60%, rgba(201,168,116,.06), transparent 60%);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+  .eyebrow{
+    font-family:"Jost",sans-serif;font-weight:400;font-size:.72rem;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.9em;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);display:inline-block}
+  .index{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:1.1rem;letter-spacing:.02em}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    backdrop-filter:blur(10px);
+    background:rgba(19,17,13,.72);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .brand{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.7rem;letter-spacing:.06em;display:flex;align-items:center;gap:.6rem}
+  .brand b{color:var(--gold);font-weight:500}
+  .brand-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;display:inline-block}
+  .links{display:flex;gap:2.8rem;align-items:center}
+  .links a{font-size:.82rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);position:relative;transition:color .25s}
+  .links a::after{content:"";position:absolute;left:0;bottom:-7px;height:1px;width:0;background:var(--gold);transition:width .3s}
+  .links a:hover{color:var(--ink)}
+  .links a:hover::after{width:100%}
+  .nav-cta{
+    border:1px solid var(--gold);color:var(--gold);padding:.7rem 1.5rem;border-radius:100px;
+    font-size:.74rem !important;transition:.25s;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--bg)}
+  .nav-cta::after{display:none !important}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:26px;height:1px;background:var(--ink);transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:110px 0 80px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+  .hero h1{
+    font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(3.4rem,8vw,6.6rem);
+    line-height:.96;letter-spacing:-.01em;margin:.42em 0 .42em;
+  }
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+  .hero p.lead{font-size:1.08rem;color:var(--ink-soft);max-width:48ch;font-weight:300}
+  .hero-actions{display:flex;gap:1.1rem;margin-top:2.4rem;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:.7rem;padding:1rem 2rem;border-radius:100px;
+    font-family:"Jost",sans-serif;font-weight:400;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    cursor:pointer;border:1px solid var(--gold);transition:.28s;
+  }
+  .btn-primary{background:var(--gold);color:var(--bg)}
+  .btn-primary:hover{background:var(--gold-lt);border-color:var(--gold-lt);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--gold)}
+  .btn-ghost:hover{background:var(--gold);color:var(--bg);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:3rem;margin-top:3.2rem;border-top:1px solid var(--line);padding-top:1.8rem}
+  .hero-stats div span{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:400;color:var(--ink)}
+  .hero-stats div small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+
+  .hero-visual{position:relative;aspect-ratio:1/1.08}
+  .hero-visual .plinth{
+    position:absolute;inset:0;
+    background:radial-gradient(120% 100% at 50% 0%, var(--card-2), var(--card));
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;place-items:center;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+  }
+  .hero-visual svg{width:72%;animation:float 8s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+  .tag-chip{
+    position:absolute;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+    background:rgba(19,17,13,.85);border:1px solid var(--line);padding:.5rem .9rem;border-radius:100px;color:var(--ink-soft);
+    backdrop-filter:blur(6px);
+  }
+  .tag-chip.t1{top:24px;left:-16px}
+  .tag-chip.t2{bottom:34px;right:-12px;color:var(--gold);border-color:var(--gold)}
+
+  /* refined strip */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;margin-top:70px}
+  .strip-track{display:flex;gap:3.5rem;padding:18px 0;white-space:nowrap;animation:scroll 34s linear infinite;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft)}
+  .strip-track span{display:inline-flex;align-items:center;gap:1.2rem}
+  .strip-track span::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION HEAD ---------- */
+  section{padding:110px 0;position:relative;z-index:1}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;margin-bottom:56px;flex-wrap:wrap}
+  .sec-head .l h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.01em;line-height:1;max-width:15ch;margin-top:.5rem}
+  .sec-head .l h2 em{font-style:italic;color:var(--gold)}
+  .sec-head p{color:var(--ink-soft);max-width:40ch;font-weight:300}
+
+  /* ---------- GALERÍA ---------- */
+  .filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:42px}
+  .filter{
+    font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:.6rem 1.2rem;border-radius:100px;border:1px solid var(--line);background:transparent;
+    cursor:pointer;transition:.25s;color:var(--ink-soft);font-family:"Jost",sans-serif;
+  }
+  .filter:hover{border-color:var(--gold);color:var(--ink)}
+  .filter.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .model{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s;
+  }
+  .model:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 40px 70px -35px rgba(0,0,0,.8)}
+  .model .thumb{aspect-ratio:4/3.4;display:grid;place-items:center;position:relative;border-bottom:1px solid var(--line);background:radial-gradient(110% 90% at 50% 10%, var(--card-2), var(--card))}
+  .model .thumb svg{width:54%;transition:transform .5s;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+  .model:hover .thumb svg{transform:scale(1.08) rotate(-2deg)}
+  .model .cat{position:absolute;top:14px;left:14px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);padding:.3rem .7rem;border-radius:100px;background:rgba(19,17,13,.6)}
+  .model .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .model h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.7rem;letter-spacing:0;line-height:1.1}
+  .model .desc{font-size:.88rem;color:var(--ink-soft);flex:1;font-weight:300}
+  .model .foot{display:flex;align-items:center;justify-content:space-between;margin-top:.7rem;padding-top:1rem;border-top:1px solid var(--line-soft)}
+  .model .price{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.45rem;color:var(--gold)}
+  .model .price small{color:var(--ink-soft);font-weight:300;font-size:.68rem;font-family:"Jost",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  .req-btn{
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1rem;border-radius:100px;
+    border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.25s;
+    display:inline-flex;align-items:center;gap:.4rem;font-family:"Jost",sans-serif;
+  }
+  .req-btn:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+  /* ---------- A MEDIDA ---------- */
+  #custom{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .custom-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:start}
+  .custom-info h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.01em;line-height:1.02;margin:.45em 0 .55em}
+  .custom-info h2 em{font-style:italic;color:var(--gold)}
+  .custom-info p{color:var(--ink-soft);margin-bottom:1.4rem;max-width:44ch;font-weight:300}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:1.3rem;margin-top:2.2rem}
+  .steps li{display:flex;gap:1.2rem;align-items:flex-start}
+  .steps .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
+  .steps strong{display:block;font-size:1.05rem;font-weight:500;color:var(--ink)}
+  .steps span{font-size:.9rem;color:var(--ink-soft);font-weight:300}
+
+  form.card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:36px;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.8);
+  }
+  .field{margin-bottom:20px}
+  .field label{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6rem;color:var(--ink-soft)}
+  .field label .req{color:var(--gold)}
+  .field input,.field select,.field textarea{
+    width:100%;padding:.95rem 1.1rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);
+    font-family:"Jost",sans-serif;font-weight:300;font-size:.95rem;color:var(--ink);transition:border-color .25s,box-shadow .25s;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#6f6655}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,116,.12)}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%239E927C' stroke-width='2'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.1rem center}
+  .field textarea{resize:vertical;min-height:128px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .type-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .type-opts label{
+    display:flex;align-items:center;gap:.6rem;padding:.85rem .95rem;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;font-size:.88rem;letter-spacing:0;text-transform:none;color:var(--ink);margin:0;transition:.25s;font-weight:300;
+  }
+  .type-opts label:hover{border-color:var(--gold)}
+  .type-opts input{width:auto;accent-color:var(--gold)}
+  .type-opts label:has(input:checked){border-color:var(--gold);background:rgba(201,168,116,.08)}
+  .submit-btn{width:100%;margin-top:8px;justify-content:center}
+  .form-note{font-size:.78rem;color:var(--ink-soft);margin-top:16px;text-align:center;font-weight:300}
+  .form-note a{color:var(--gold)}
+
+  /* ---------- CONTACTO ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .contact-info h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.01em;margin:.45em 0;line-height:1.05}
+  .contact-info h2 em{font-style:italic;color:var(--gold)}
+  .contact-info p{color:var(--ink-soft);max-width:42ch;margin-bottom:2.2rem;font-weight:300}
+  .contact-line{display:flex;align-items:center;gap:1.1rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+  .contact-line:last-child{border-bottom:1px solid var(--line)}
+  .contact-line .ic{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:none}
+  .contact-line small{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:.1rem}
+  .contact-line a,.contact-line span{font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:400}
+  .contact-line a:hover{color:var(--gold)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#100E0A;border-top:1px solid var(--line);padding:72px 0 32px;position:relative;z-index:1}
+  .foot-grid{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;align-items:flex-start}
+  footer .brand{font-size:2rem}
+  footer p{color:var(--ink-soft);max-width:36ch;margin-top:1.1rem;font-size:.92rem;font-weight:300}
+  .foot-links{display:flex;gap:3.5rem;flex-wrap:wrap}
+  .foot-col h4{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+  .foot-col a{display:block;color:var(--ink-soft);font-size:.92rem;padding:.3rem 0;transition:.25s;font-weight:300}
+  .foot-col a:hover{color:var(--ink);padding-left:7px}
+  .foot-bottom{border-top:1px solid var(--line-soft);margin-top:52px;padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid,.custom-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-visual{max-width:440px;margin:0 auto}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .links{display:none}
+    .links.open{display:flex;position:absolute;top:80px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:1.8rem 32px;gap:1.5rem}
+    .links.open .nav-cta{align-self:flex-start}
+    .burger{display:flex}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .row2,.type-opts{grid-template-columns:1fr}
+    .hero-stats{flex-wrap:wrap;gap:1.6rem}
+    .wrap{padding:0 22px}
+    form.card{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand"><span class="brand-dot"></span>FORGE<b>.</b>studio</a>
+      <div class="links" id="navLinks">
+        <a href="#galeria">Galería</a>
+        <a href="#custom">A Medida</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#custom" class="nav-cta">Iniciar Proyecto</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Prediseñados y a medida</span>
+      <h1>Piezas que<br><em>cobran forma</em>.</h1>
+      <p class="lead">Un estudio dedicado a modelos 3D de alto detalle. Explora la galería lista para enviar, o encarga una impresión personalizada con acabado pintado a mano, hecha a tu especificación.</p>
+      <div class="hero-actions">
+        <a href="#galeria" class="btn btn-primary">Explorar la galería →</a>
+        <a href="#custom" class="btn btn-ghost">Encargo a medida</a>
+      </div>
+      <div class="hero-stats">
+        <div><span>0.05mm</span><small>Detalle de capa</small></div>
+        <div><span>PLA · Resina</span><small>Materiales</small></div>
+        <div><span>A mano</span><small>Acabado pintado</small></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="plinth">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="100,18 175,60 175,140 100,182 25,140 25,60" fill="#241F17" stroke="#ECE4D3" stroke-width="2.5"/>
+          <polygon points="100,18 175,60 100,102 25,60" fill="#E2CB9F" stroke="#ECE4D3" stroke-width="2.5"/>
+          <polygon points="100,102 175,60 175,140 100,182" fill="#8C6B3C" stroke="#ECE4D3" stroke-width="2.5"/>
+          <polygon points="100,102 25,60 25,140 100,182" fill="#C9A874" stroke="#ECE4D3" stroke-width="2.5"/>
+          <line x1="100" y1="102" x2="100" y2="182" stroke="#ECE4D3" stroke-width="2.5"/>
+          <circle cx="100" cy="60" r="8" fill="#13110D" stroke="#ECE4D3" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <span class="tag-chip t1">Listo para enviar</span>
+      <span class="tag-chip t2">Hecho a pedido</span>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="strip-track">
+      <span>Miniaturas</span><span>Bustos de exhibición</span><span>Piezas funcionales</span><span>Props de cosplay</span><span>Pintado a mano</span><span>Encargos personalizados</span>
+      <span>Miniaturas</span><span>Bustos de exhibición</span><span>Piezas funcionales</span><span>Props de cosplay</span><span>Pintado a mano</span><span>Encargos personalizados</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="l">
+        <span class="index">01 — Galería</span>
+        <h2>La <em>colección</em></h2>
+      </div>
+      <p>Diseños listos para imprimir del archivo del estudio. Elige una pieza, escoge un acabado y la enviamos — o pídela en crudo para imprimirla tú mismo.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter active" data-cat="all">Todos</button>
+      <button class="filter" data-cat="mesa">Juego de mesa</button>
+      <button class="filter" data-cat="figuras">Figuras</button>
+      <button class="filter" data-cat="hogar">Hogar</button>
+      <button class="filter" data-cat="funcional">Funcional</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- 1 -->
+      <article class="model reveal" data-cat="mesa">
+        <div class="thumb">
+          <span class="cat">Juego de mesa</span>
+          <svg viewBox="0 0 120 120" fill="none"><polygon points="60,12 104,38 104,82 60,108 16,82 16,38" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><polygon points="60,12 104,38 60,60 16,38" fill="#C9A874" stroke="#ECE4D3" stroke-width="3"/><text x="60" y="50" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" fill="#13110D" font-weight="600">20</text></svg>
+        </div>
+        <div class="body">
+          <h3>Set de Dados Aether</h3>
+          <p class="desc">Set poliédrico completo con números grabados nítidos — aristas afiladas, listo para vitrina.</p>
+          <div class="foot"><span class="price">$18 <small>/ set</small></span><button class="req-btn" data-model="Set de Dados Aether">Solicitar →</button></div>
+        </div>
+      </article>
+      <!-- 2 -->
+      <article class="model reveal" data-cat="figuras">
+        <div class="thumb">
+          <span class="cat">Figuras</span>
+          <svg viewBox="0 0 120 120" fill="none"><rect x="44" y="20" width="32" height="32" rx="6" fill="#C9A874" stroke="#ECE4D3" stroke-width="3"/><rect x="48" y="52" width="24" height="34" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><rect x="30" y="56" width="14" height="26" rx="6" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><rect x="76" y="56" width="14" height="26" rx="6" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><rect x="50" y="86" width="9" height="22" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><rect x="61" y="86" width="9" height="22" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><circle cx="54" cy="34" r="3" fill="#13110D"/><circle cx="66" cy="34" r="3" fill="#13110D"/></svg>
+        </div>
+        <div class="body">
+          <h3>Mecha Sentinel</h3>
+          <p class="desc">Figura articulada de 120mm para exhibición. Acabado envejecido pintado a mano opcional.</p>
+          <div class="foot"><span class="price">$42 <small>/ unidad</small></span><button class="req-btn" data-model="Mecha Sentinel">Solicitar →</button></div>
+        </div>
+      </article>
+      <!-- 3 -->
+      <article class="model reveal" data-cat="hogar">
+        <div class="thumb">
+          <span class="cat">Hogar</span>
+          <svg viewBox="0 0 120 120" fill="none"><path d="M40 30 H80 L72 95 Q60 104 48 95 Z" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><path d="M40 30 H80 L78 46 H42 Z" fill="#C9A874" stroke="#ECE4D3" stroke-width="3"/><ellipse cx="60" cy="30" rx="20" ry="6" fill="#E2CB9F" stroke="#ECE4D3" stroke-width="3"/></svg>
+        </div>
+        <div class="body">
+          <h3>Jarrón Strata</h3>
+          <p class="desc">Macetero geométrico facetado con forro impermeable. Tres tamaños disponibles.</p>
+          <div class="foot"><span class="price">$24 <small>/ unidad</small></span><button class="req-btn" data-model="Jarrón Strata">Solicitar →</button></div>
+        </div>
+      </article>
+      <!-- 4 -->
+      <article class="model reveal" data-cat="figuras">
+        <div class="thumb">
+          <span class="cat">Figuras</span>
+          <svg viewBox="0 0 120 120" fill="none"><path d="M45 22 Q60 14 75 22 Q82 40 76 58 L70 64 H50 L44 58 Q38 40 45 22Z" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><path d="M50 64 H70 L74 96 H46 Z" fill="#C9A874" stroke="#ECE4D3" stroke-width="3"/><path d="M46 96 H74 L78 104 H42 Z" fill="#8C6B3C"/><circle cx="53" cy="40" r="3.2" fill="#ECE4D3"/><circle cx="67" cy="40" r="3.2" fill="#ECE4D3"/></svg>
+        </div>
+        <div class="body">
+          <h3>Busto Vanguard</h3>
+          <p class="desc">Busto de caballero sobre pedestal — superficie de fino detalle, ideal para pintar.</p>
+          <div class="foot"><span class="price">$38 <small>/ unidad</small></span><button class="req-btn" data-model="Busto Vanguard">Solicitar →</button></div>
+        </div>
+      </article>
+      <!-- 5 -->
+      <article class="model reveal" data-cat="hogar">
+        <div class="thumb">
+          <span class="cat">Decoración</span>
+          <svg viewBox="0 0 120 120" fill="none"><polygon points="60,30 88,48 76,90 44,90 32,48" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><polygon points="60,30 88,48 60,58 32,48" fill="#E2CB9F" stroke="#ECE4D3" stroke-width="3"/><polygon points="44,90 60,58 76,90" fill="#C9A874" stroke="#ECE4D3" stroke-width="3"/><circle cx="50" cy="62" r="2.5" fill="#13110D"/><circle cx="70" cy="62" r="2.5" fill="#13110D"/></svg>
+        </div>
+        <div class="body">
+          <h3>Zorro Lumen</h3>
+          <p class="desc">Compañero de escritorio low-poly. Luce genial en crudo o con pintura bicolor.</p>
+          <div class="foot"><span class="price">$16 <small>/ unidad</small></span><button class="req-btn" data-model="Zorro Lumen">Solicitar →</button></div>
+        </div>
+      </article>
+      <!-- 6 -->
+      <article class="model reveal" data-cat="funcional">
+        <div class="thumb">
+          <span class="cat">Funcional</span>
+          <svg viewBox="0 0 120 120" fill="none"><rect x="26" y="40" width="68" height="50" rx="6" fill="#241F17" stroke="#ECE4D3" stroke-width="3"/><rect x="34" y="30" width="22" height="60" rx="4" fill="#E2CB9F" stroke="#ECE4D3" stroke-width="3"/><rect x="60" y="48" width="26" height="34" rx="4" fill="#C9A874" stroke="#ECE4D3" stroke-width="3"/><line x1="45" y1="38" x2="45" y2="82" stroke="#ECE4D3" stroke-width="2.5"/></svg>
+        </div>
+        <div class="body">
+          <h3>Organizador Orbital</h3>
+          <p class="desc">Organizador de escritorio modular para plumas, tarjetas y cables. Encaje a presión, sin pegamento.</p>
+          <div class="foot"><span class="price">$22 <small>/ unidad</small></span><button class="req-btn" data-model="Organizador Orbital">Solicitar →</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A MEDIDA ============ -->
+<section id="custom">
+  <div class="wrap custom-grid">
+    <div class="custom-info reveal">
+      <span class="index">02 — Por encargo</span>
+      <h2>Trae tu propia <em>idea</em>.</h2>
+      <p>¿Tienes un modelo que aún no existe, o una pieza que te gustaría imprimir y pintar a mano? Cuéntame. Ya sea una impresión única, un trabajo de pintura completo, o ambos — lo cotizo y avanzamos desde ahí.</p>
+      <ul class="steps">
+        <li><span class="num">i</span><div><strong>Descríbelo</strong><span>Envía tu concepto, referencia o archivo STL — junto con el acabado que deseas.</span></div></li>
+        <li><span class="num">ii</span><div><strong>Recibe una cotización</strong><span>Respondo con precio, tiempos y opciones de material.</span></div></li>
+        <li><span class="num">iii</span><div><strong>Hecho y enviado</strong><span>Impreso, terminado, fotografiado y enviado a tu puerta.</span></div></li>
+      </ul>
+    </div>
+
+    <!-- Solicitud personalizada -> correo a ehluz03@gmail.com vía FormSubmit -->
+    <form class="card reveal" action="https://formsubmit.co/ehluz03@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Nueva solicitud de modelo PERSONALIZADO — FORGE">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_language" value="es">
+      <input type="text" name="_honey" style="display:none">
+
+      <div class="field">
+        <label>Tipo de solicitud <span class="req">*</span></label>
+        <div class="type-opts">
+          <label><input type="radio" name="Tipo de solicitud" value="Modelo personalizado para imprimir" required> Modelo para imprimir</label>
+          <label><input type="radio" name="Tipo de solicitud" value="Modelo pintado"> Modelo pintado</label>
+          <label><input type="radio" name="Tipo de solicitud" value="Modelo + pintura"> Modelo + pintura</label>
+          <label><input type="radio" name="Tipo de solicitud" value="Otra cosa"> Otra cosa</label>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field"><label>Nombre completo <span class="req">*</span></label><input type="text" name="Nombre" required placeholder="Juana Pérez"></div>
+        <div class="field"><label>Correo <span class="req">*</span></label><input type="email" name="Correo" required placeholder="tu@correo.com"></div>
+      </div>
+
+      <div class="field"><label>Título del proyecto</label><input type="text" name="Titulo del proyecto" placeholder="ej. Figura de dragón a medida, 150mm"></div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Material</label>
+          <select name="Material">
+            <option value="No estoy seguro / recomiéndame uno">No estoy seguro — recomiéndame uno</option>
+            <option>PLA (resistente, mate)</option>
+            <option>Resina (detalle fino)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Presupuesto</label>
+          <select name="Presupuesto">
+            <option value="Flexible">Flexible</option>
+            <option>Menos de $25</option>
+            <option>$25 – $75</option>
+            <option>$75 – $200</option>
+            <option>$200+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field"><label>Detalles <span class="req">*</span></label><textarea name="Detalles" required placeholder="Describe el modelo, tamaño, colores, acabado, fecha límite — todo lo que ayude."></textarea></div>
+
+      <div class="field"><label>Enlace de referencia (opcional)</label><input type="url" name="Enlace de referencia" placeholder="Drive / Imgur / enlace STL"></div>
+
+      <button type="submit" class="btn btn-primary submit-btn">Enviar solicitud →</button>
+      <p class="form-note">Llega directo al buzón del estudio. Respuesta típica en 48 horas.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="index">03 — Contacto</span>
+      <h2>¿Preguntas, tamaños, <em>o solo curiosidad</em>?</h2>
+      <p>Para cualquier cosa que no sea un encargo completo — dudas sobre stock, pedidos por volumen, colaboraciones — escríbeme y te respondo.</p>
+
+      <div class="contact-line">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A874" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div><small>Correo</small><a href="mailto:ehluz03@gmail.com">ehluz03@gmail.com</a></div>
+      </div>
+      <div class="contact-line">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A874" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><small>Tiempo de respuesta</small><span>En menos de 48 horas</span></div>
+      </div>
+      <div class="contact-line">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A874" stroke-width="1.6"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><small>Estudio</small><span>Envíos a todo el mundo</span></div>
+      </div>
+    </div>
+
+    <!-- Contacto general -> correo a ehluz03@gmail.com -->
+    <form class="card reveal" action="https://formsubmit.co/ehluz03@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Nuevo mensaje de CONTACTO — FORGE">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_language" value="es">
+      <input type="text" name="_honey" style="display:none">
+
+      <div class="field"><label>Nombre <span class="req">*</span></label><input type="text" name="Nombre" required placeholder="Tu nombre"></div>
+      <div class="field"><label>Correo <span class="req">*</span></label><input type="email" name="Correo" required placeholder="tu@correo.com"></div>
+      <div class="field"><label>Mensaje <span class="req">*</span></label><textarea name="Mensaje" required placeholder="¿Qué tienes en mente?"></textarea></div>
+      <button type="submit" class="btn btn-primary submit-btn">Enviar mensaje →</button>
+      <p class="form-note">O escribe a <a href="mailto:ehluz03@gmail.com">ehluz03@gmail.com</a> directamente.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="brand"><span class="brand-dot"></span>FORGE<b>.</b>studio</a>
+        <p>Un estudio de modelos 3D prediseñados y a medida — impresos, pintados y enviados con cuidado.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Explorar</h4>
+          <a href="#galeria">Galería</a>
+          <a href="#custom">A Medida</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contacto</h4>
+          <a href="mailto:ehluz03@gmail.com">ehluz03@gmail.com</a>
+          <a href="#custom">Iniciar proyecto</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> FORGE.studio — todas las piezas hechas bajo pedido</span>
+      <span>Diseñado e impreso con intención</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const filters = document.querySelectorAll('.filter');
+  const cards = document.querySelectorAll('.model');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    filters.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    cards.forEach(c => { c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none'; });
+  }));
+
+  document.querySelectorAll('.req-btn').forEach(b => b.addEventListener('click', () => {
+    const titleInput = document.querySelector('input[name="Titulo del proyecto"]');
+    const desc = document.querySelector('textarea[name="Detalles"]');
+    if (titleInput) titleInput.value = b.dataset.model + ' (de la galería)';
+    if (desc && !desc.value) desc.value = 'Me interesa "' + b.dataset.model + '". Acabado / cantidad preferida: ';
+    document.getElementById('custom').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>{ if(desc) desc.focus(); }, 600);
+  }));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach((el,i) => {
+    el.style.transitionDelay = (i % 3 * 0.08) + 's';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
